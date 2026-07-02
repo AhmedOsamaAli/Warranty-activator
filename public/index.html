@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n-title="page.title">تفعيل الضمان</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <button class="lang-toggle" id="langToggle" aria-label="Change language">EN</button>
+
+  <div class="hero">
+    <h1 data-i18n="hero.title">🛡️ تفعيل الضمان</h1>
+    <p data-i18n="hero.subtitle">أدخل بيانات المنتج لتفعيل ضمانك بسهولة</p>
+  </div>
+
+  <div class="wrap">
+    <div class="card fade-up">
+      <form id="form">
+        <div class="field">
+          <label for="code" data-i18n="field.code">كود الضمان</label>
+          <input type="text" id="code" data-i18n-ph="field.code.ph" placeholder="مثال: WR-1A2B3C4D" autocomplete="off" required />
+        </div>
+        <div class="field">
+          <label for="name" data-i18n="field.name">اسم العميل</label>
+          <input type="text" id="name" data-i18n-ph="field.name.ph" placeholder="الاسم بالكامل" required />
+        </div>
+        <div class="field">
+          <label for="phone" data-i18n="field.phone">رقم الهاتف</label>
+          <input type="tel" id="phone" data-i18n-ph="field.phone.ph" placeholder="0100 000 0000" required />
+        </div>
+        <button type="submit" class="btn" id="submitBtn" data-i18n="btn.activate">تفعيل الضمان</button>
+      </form>
+
+      <div class="msg" id="msg"></div>
+
+      <div class="result-box" id="result">
+        <div class="row"><span data-i18n="result.product">المنتج</span><span id="r-product">—</span></div>
+        <div class="row"><span data-i18n="result.code">كود الضمان</span><span id="r-code">—</span></div>
+        <div class="row"><span data-i18n="result.activated">تاريخ التفعيل</span><span id="r-activated">—</span></div>
+        <div class="row"><span data-i18n="result.expires">ينتهي الضمان في</span><span id="r-expires">—</span></div>
+      </div>
+    </div>
+
+    <div class="footer-link">
+      <a href="/admin" data-i18n="footer.admin">لوحة تحكم الإدارة ←</a>
+    </div>
+  </div>
+
+  <script src="/i18n.js"></script>
+  <script src="/activate.js"></script>
+</body>
+</html>

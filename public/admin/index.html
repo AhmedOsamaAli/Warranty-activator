@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n-title="admin.page.title">لوحة تحكم الإدارة</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <button class="lang-toggle" id="langToggle" aria-label="Change language">EN</button>
+
+  <!-- شاشة تسجيل الدخول -->
+  <div class="login-page" id="loginPage">
+    <div class="card login-card fade-up">
+      <h2 data-i18n="admin.login.title">🔐 دخول الإدارة</h2>
+      <form id="loginForm">
+        <div class="field">
+          <label for="pass" data-i18n="admin.login.pass">كلمة المرور</label>
+          <input type="password" id="pass" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn" data-i18n="admin.login.btn">دخول</button>
+      </form>
+      <div class="msg" id="loginMsg"></div>
+      <div class="footer-link"><a href="/" data-i18n="admin.login.back">→ العودة لصفحة التفعيل</a></div>
+    </div>
+  </div>
+
+  <!-- الداشبورد -->
+  <div id="dashboard" style="display:none">
+    <div class="topbar">
+      <h1 data-i18n="admin.topbar.title">🛡️ لوحة تحكم الضمان</h1>
+      <button class="btn-sm" id="logoutBtn" data-i18n="admin.logout">تسجيل الخروج</button>
+    </div>
+
+    <div class="container">
+      <div class="stats">
+        <div class="stat fade-up"><div class="num" id="statTotal">0</div><div class="label" data-i18n="admin.stat.total">إجمالي الأكواد</div></div>
+        <div class="stat fade-up"><div class="num" id="statActive">0</div><div class="label" data-i18n="admin.stat.active">مُفعّلة</div></div>
+        <div class="stat fade-up"><div class="num" id="statInactive">0</div><div class="label" data-i18n="admin.stat.inactive">غير مُفعّلة</div></div>
+      </div>
+
+      <div class="panel">
+        <h3 data-i18n="admin.add.title">➕ إضافة / توليد أكواد</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label data-i18n="admin.add.code">الكود (اتركه فارغًا للتوليد)</label>
+            <input type="text" id="newCode" data-i18n-ph="admin.add.code.ph" placeholder="تلقائي" />
+          </div>
+          <div class="field">
+            <label data-i18n="admin.add.product">المنتج</label>
+            <input type="text" id="newProduct" data-i18n-ph="admin.add.product.ph" placeholder="اسم المنتج" />
+          </div>
+          <div class="field">
+            <label data-i18n="admin.add.months">مدة الضمان (شهور)</label>
+            <input type="number" id="newMonths" value="12" min="1" />
+          </div>
+          <button class="btn" id="addBtn" data-i18n="admin.add.btn">إضافة كود</button>
+        </div>
+        <div style="margin-top:12px; display:flex; gap:10px; align-items:end; flex-wrap:wrap">
+          <div class="field" style="margin:0">
+            <label data-i18n="admin.bulk.label">توليد دفعة (عدد)</label>
+            <input type="number" id="bulkCount" data-i18n-ph="admin.bulk.ph" placeholder="مثال: 50" min="1" style="padding:10px;border:1px solid var(--border);border-radius:8px" />
+          </div>
+          <button class="btn" style="width:auto;padding:13px 20px" id="bulkBtn" data-i18n="admin.bulk.btn">توليد دفعة</button>
+        </div>
+        <div class="msg" id="addMsg"></div>
+      </div>
+
+      <div class="panel">
+        <h3 data-i18n="admin.list.title">📋 قائمة الأكواد</h3>
+        <div class="toolbar">
+          <input type="text" id="search" data-i18n-ph="admin.search.ph" placeholder="بحث بالكود / الاسم / الهاتف / المنتج..." />
+          <select id="filterStatus">
+            <option value="" data-i18n="admin.filter.all">كل الحالات</option>
+            <option value="active" data-i18n="admin.filter.active">مُفعّلة</option>
+            <option value="inactive" data-i18n="admin.filter.inactive">غير مُفعّلة</option>
+          </select>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="admin.th.code">الكود</th>
+                <th data-i18n="admin.th.product">المنتج</th>
+                <th data-i18n="admin.th.status">الحالة</th>
+                <th class="hide-mobile" data-i18n="admin.th.customer">العميل</th>
+                <th class="hide-mobile" data-i18n="admin.th.phone">الهاتف</th>
+                <th class="hide-mobile" data-i18n="admin.th.activated">تاريخ التفعيل</th>
+                <th data-i18n="admin.th.actions">إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/i18n.js"></script>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>
