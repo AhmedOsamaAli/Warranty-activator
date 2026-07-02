@@ -97,19 +97,19 @@ async function loadCodes() {
   const tbody = document.getElementById("tbody");
 
   if (!data.length) {
-    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:30px">${t("admin.empty")}</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7" class="empty-cell" style="text-align:center;color:var(--muted);padding:30px">${t("admin.empty")}</td></tr>`;
     return;
   }
 
   tbody.innerHTML = data.map((c) => `
     <tr>
-      <td class="code-cell">${c.code}</td>
-      <td>${c.product || "—"}</td>
-      <td><span class="badge ${c.status}">${c.status === "active" ? t("admin.badge.active") : t("admin.badge.inactive")}</span></td>
-      <td class="hide-mobile">${c.customer_name || "—"}</td>
-      <td class="hide-mobile">${c.customer_phone || "—"}</td>
-      <td class="hide-mobile">${fmtDate(c.activated_at)}</td>
-      <td>
+      <td data-label="${t("admin.th.code")}" class="code-cell">${c.code}</td>
+      <td data-label="${t("admin.th.product")}">${c.product || "—"}</td>
+      <td data-label="${t("admin.th.status")}"><span class="badge ${c.status}">${c.status === "active" ? t("admin.badge.active") : t("admin.badge.inactive")}</span></td>
+      <td data-label="${t("admin.th.customer")}">${c.customer_name || "—"}</td>
+      <td data-label="${t("admin.th.phone")}">${c.customer_phone || "—"}</td>
+      <td data-label="${t("admin.th.activated")}">${fmtDate(c.activated_at)}</td>
+      <td data-label="${t("admin.th.actions")}">
         <div class="act">
           ${c.status === "active" ? `<button onclick="resetCode(${c.id})">${t("admin.act.reset")}</button>` : ""}
           <button class="del" onclick="delCode(${c.id})">${t("admin.act.delete")}</button>

@@ -219,6 +219,36 @@ tbody tr:hover { background: #f8fafc; }
 @media (max-width: 640px) {
   .stats { grid-template-columns: 1fr; }
   .form-grid { grid-template-columns: 1fr; }
-  table { font-size: 12px; }
-  .hide-mobile { display: none; }
+
+  /* تحويل جدول الأكواد إلى كروت على الموبايل */
+  table, tbody, tr, td { display: block; width: 100%; }
+  thead { display: none; }
+  tbody tr {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 6px 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 14px rgba(2, 6, 23, 0.05);
+  }
+  tbody tr:hover { background: var(--card); }
+  td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 14px;
+  }
+  td:last-child { border-bottom: none; }
+  td::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 13px;
+  }
+  td.empty-cell { justify-content: center; }
+  td.empty-cell::before { content: none; }
+  .act { justify-content: flex-end; }
 }
