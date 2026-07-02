@@ -40,10 +40,10 @@
       </div>
 
       <div class="panel">
-        <h3 data-i18n="admin.add.title">➕ إضافة / توليد أكواد</h3>
+        <h3 data-i18n="admin.add.title">➕ إضافة أكواد جديدة</h3>
         <div class="form-grid">
           <div class="field">
-            <label data-i18n="admin.add.code">الكود (اتركه فارغًا للتوليد)</label>
+            <label data-i18n="admin.add.code">الكود (اتركه فارغًا ليُنشأ تلقائيًا)</label>
             <input type="text" id="newCode" data-i18n-ph="admin.add.code.ph" placeholder="تلقائي" />
           </div>
           <div class="field">
@@ -51,17 +51,17 @@
             <input type="text" id="newProduct" data-i18n-ph="admin.add.product.ph" placeholder="اسم المنتج" />
           </div>
           <div class="field">
-            <label data-i18n="admin.add.months">مدة الضمان (شهور)</label>
+            <label data-i18n="admin.add.months">مدة الضمان (بالشهور)</label>
             <input type="number" id="newMonths" value="12" min="1" />
           </div>
           <button class="btn" id="addBtn" data-i18n="admin.add.btn">إضافة كود</button>
         </div>
         <div style="margin-top:12px; display:flex; gap:10px; align-items:end; flex-wrap:wrap">
           <div class="field" style="margin:0">
-            <label data-i18n="admin.bulk.label">توليد دفعة (عدد)</label>
+            <label data-i18n="admin.bulk.label">إضافة عدة أكواد (العدد)</label>
             <input type="number" id="bulkCount" data-i18n-ph="admin.bulk.ph" placeholder="مثال: 50" min="1" style="padding:10px;border:1px solid var(--border);border-radius:8px" />
           </div>
-          <button class="btn" style="width:auto;padding:13px 20px" id="bulkBtn" data-i18n="admin.bulk.btn">توليد دفعة</button>
+          <button class="btn" style="width:auto;padding:13px 20px" id="bulkBtn" data-i18n="admin.bulk.btn">إضافة الأكواد</button>
         </div>
         <div class="msg" id="addMsg"></div>
       </div>

@@ -143,6 +143,7 @@ body {
   background: var(--card); border-bottom: 1px solid var(--border);
   padding: 14px 24px; display: flex; justify-content: space-between; align-items: center;
   position: sticky; top: 0; z-index: 10;
+  padding-inline-end: 76px;
 }
 .topbar h1 { font-size: 18px; color: var(--brand-dark); }
 .topbar .btn-sm {
