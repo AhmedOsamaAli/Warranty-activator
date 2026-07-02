@@ -7,6 +7,15 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "admin123";
 
+// زرع أكواد تجريبية تلقائيًا عند أول تشغيل لو القاعدة فاضية (بدون Shell)
+if (process.env.SEED_ON_START !== "false") {
+  const existing = db.prepare("SELECT COUNT(*) c FROM codes").get().c;
+  if (existing === 0) {
+    const { count } = require("./seed")();
+    console.log(`🌱 تم زرع ${count} كود تجريبي تلقائيًا.`);
+  }
+}
+
 // جلسات إدارية بسيطة (توكن في الذاكرة) — مناسب للديمو
 const sessions = new Set();
 
