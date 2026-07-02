@@ -67,6 +67,19 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
   logout();
 });
 
+// ===== إظهار / إخفاء كلمة المرور =====
+const togglePass = document.getElementById("togglePass");
+if (togglePass) {
+  togglePass.addEventListener("click", () => {
+    const input = document.getElementById("pass");
+    const show = input.type === "password";
+    input.type = show ? "text" : "password";
+    togglePass.textContent = show ? "🙈" : "👁️";
+    togglePass.setAttribute("aria-label", t(show ? "admin.login.hidePass" : "admin.login.showPass"));
+    input.focus();
+  });
+}
+
 // ===== إحصائيات =====
 async function loadStats() {
   const { data } = await api("/api/admin/stats");

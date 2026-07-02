@@ -95,6 +95,27 @@ body {
   box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
 }
 
+/* ===== خانة كلمة المرور مع زر الإظهار ===== */
+.password-field { position: relative; }
+.password-field input { padding-inline-end: 44px; }
+.toggle-pass {
+  position: absolute;
+  inset-inline-end: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 17px;
+  line-height: 1;
+  border-radius: 8px;
+  opacity: 0.6;
+  transition: opacity 0.15s, background 0.15s;
+}
+.toggle-pass:hover { opacity: 1; background: #f1f5f9; }
+
 .btn {
   width: 100%;
   padding: 13px;
